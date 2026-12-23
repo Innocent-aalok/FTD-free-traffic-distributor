@@ -1,0 +1,28 @@
+skills/
+node_modules/
+.pnpm-store/
+.turbo/
+.ftd/
+
+# build output
+dist/
+next-env.d.ts
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars
+
+# secrets
+.env
+
+# databases (local dev state)
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+
+# logs
+*.log
+
+# os
+.DS_Store

@@ -1,0 +1,15 @@
+# Docs
+
+## Zero-cost architecture
+
+This starter follows the FTD rules: nothing that scales with traffic may cost money.
+
+- **Images** are never transformed by the host: `next.config.ts` sets `images: { unoptimized: true }` and `@ftd/sdk` compresses uploads to WebP in the browser before they go directly to Cloudflare R2 / Backblaze B2.
+- **Emails** go through the FTD hub's fallback pool (Resend 100/day -> Brevo 300/day -> Mailjet 200/day) via `POST /api/notify` (server-side, signed-in users only).
+- **Auth** is WorkOS AuthKit (1,000,000 MAUs free): `middleware.ts` keeps sealed sessions fresh, `/callback` completes the flow, `/signin` and `/signout` start and end it.
+- **Search** runs in the browser over a static index (`public/search-index.json`) built from `content/*.md` at build time - no DB CPU, no egress.
+- **Deploys** run through `.github/workflows/ftd-deploy.yml`: exactly one build per push.
+
+## Adding content
+
+Create `content/*.md` files with `# Title` and `## Sections`; run `npm run build:index` (the prebuild step does it automatically) and the new sections are searchable.

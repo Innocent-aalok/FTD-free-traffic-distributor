@@ -1,0 +1,14 @@
+[
+  {
+    "id": "docs#zero-cost-architecture",
+    "title": "Zero-cost architecture",
+    "path": "/docs",
+    "text": "This starter follows the FTD rules: nothing that scales with traffic may cost money. Images are never transformed by the host: next.config.ts sets images unoptimized and @ftd/sdk compresses uploads to WebP in the browser before they go directly to Cloudflare R2 / Backblaze B2. Emails go through the FTD hub's fallback pool (Resend 100/day, Brevo 300/day, Mailjet 200/day) via POST /api/notify. Auth is WorkOS AuthKit (1,000,000 MAUs free). Search runs in the browser over a static index built from content at build time. Deploys run through a single build GitHub workflow."
+  },
+  {
+    "id": "docs#adding-content",
+    "title": "Adding content",
+    "path": "/docs",
+    "text": "Create content md files with headings; run npm run build:index (the prebuild step does it automatically) and the new sections are searchable in the browser."
+  }
+]

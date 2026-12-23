@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // the SDK runs in browsers AND Node 18+: DOM lib provides Blob, FormData,
+    // OffscreenCanvas, createImageBitmap and fetch types
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src"]
+}

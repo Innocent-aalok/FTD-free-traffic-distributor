@@ -1,0 +1,28 @@
+{
+  "name": "@openftd/cli",
+  "version": "0.1.0",
+  "description": "FTD CLI: scaffold a zero-cost Next.js app (create-ftd-app), scan existing sites/repos for free-tier traps (ftd scan) and auto-fix them locally or via a GitHub PR (ftd fix).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ftd": "dist/ftd.js",
+    "create-ftd-app": "dist/create-ftd-app.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@clack/prompts": "0.11.0",
+    "octokit": "5.0.3"
+  },
+  "devDependencies": {
+    "@ftd/shared": "workspace:*",
+    "@types/node": "24.10.1",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

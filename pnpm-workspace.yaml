@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  # templates/nextjs-zero-cost is deliberately NOT a workspace package: it is a
+  # standalone Next.js app with its own dependency tree, copied as-is by
+  # `create-ftd-app`, so its deps never conflict with the Workers monorepo.
+
+# pnpm never runs dependency lifecycle scripts unless they are allowlisted here.
+allowBuilds:
+  esbuild: true
+  workerd: true
