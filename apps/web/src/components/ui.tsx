@@ -7,7 +7,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 shadow-sm backdrop-blur",
+        "rounded-2xl border border-zinc-800/80 bg-zinc-900/65 p-5 shadow-lg shadow-black/10 backdrop-blur sm:p-6",
         className,
       )}
       {...props}
@@ -35,7 +35,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 disabled:pointer-events-none disabled:opacity-50",
         size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-2 text-sm",
         variant === "default" && "bg-zinc-100 text-zinc-900 hover:bg-white",
         variant === "outline" && "border border-zinc-700 bg-transparent text-zinc-100 hover:bg-zinc-800",

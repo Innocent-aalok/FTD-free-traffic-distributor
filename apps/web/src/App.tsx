@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, CloudUpload, Globe, KeyRound, LayoutDashboard, LogOut, Mail, Radar, ScanSearch, ShieldCheck } from "lucide-react";
+import { Activity, CloudUpload, Globe, KeyRound, LayoutDashboard, LogOut, Mail, Radar, ScanSearch, ShieldCheck, Sparkles } from "lucide-react";
 import { SessionProvider, useSession } from "./lib/session";
 import { AppKeysPanel } from "./components/appkeys";
 import { EmailPanel } from "./components/email";
@@ -30,10 +30,10 @@ function Shell() {
   const [tab, setTab] = useState<Tab>("overview");
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
+    <div className="relative mx-auto min-h-screen max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-900">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-400 to-cyan-300 text-zinc-950 shadow-lg shadow-indigo-500/20">
             <Radar className="size-5" />
           </span>
           <div>
@@ -45,7 +45,7 @@ function Shell() {
         </div>
         <button
           onClick={logout}
-          className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+          className="inline-flex items-center gap-2 rounded-lg border border-zinc-800/80 bg-zinc-900/50 px-3 py-2 text-sm text-zinc-400 transition hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100"
         >
           <LogOut className="size-4" />
           Sign out
@@ -54,7 +54,7 @@ function Shell() {
 
       <nav
         aria-label="Dashboard sections"
-        className="mb-6 flex gap-1 overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/70 p-1"
+        className="mb-8 flex gap-1 overflow-x-auto rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-1.5 shadow-xl shadow-black/10 backdrop-blur"
       >
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
@@ -62,7 +62,7 @@ function Shell() {
             onClick={() => setTab(id)}
             aria-current={tab === id ? "page" : undefined}
             className={cn(
-              "flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+              "flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
               tab === id ? "bg-zinc-100 text-zinc-900" : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100",
             )}
           >
@@ -75,6 +75,14 @@ function Shell() {
       <main className="space-y-6">
         {tab === "overview" && (
           <>
+            <section className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.18em] text-indigo-300/80"><Sparkles className="size-3.5" /> Control center</div>
+                <h2 className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">Your traffic, at a glance.</h2>
+                <p className="mt-1.5 max-w-xl text-sm text-zinc-500">Monitor your free-tier infrastructure and manage every provider from one focused workspace.</p>
+              </div>
+              <span className="rounded-full border border-emerald-900/60 bg-emerald-950/30 px-3 py-1.5 text-xs text-emerald-300">● Systems operational</span>
+            </section>
             <OverviewCards />
             <ConnectionsTable onAdd={() => setAdding(true)} />
           </>

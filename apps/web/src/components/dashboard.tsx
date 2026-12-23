@@ -33,11 +33,11 @@ export function OverviewCards() {
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
       {cards.map((c) => (
-        <Card key={c.label}>
+        <Card key={c.label} className="group relative overflow-hidden">
           <CardTitle>{c.label}</CardTitle>
-          <CardValue>{c.value}</CardValue>
+          <CardValue className="text-2xl sm:text-3xl">{c.value}</CardValue>
           <p className="mt-1 text-xs text-zinc-500">{c.hint}</p>
         </Card>
       ))}
@@ -77,7 +77,7 @@ export function ConnectionsTable({ onAdd }: { onAdd: () => void }) {
   return (
     <Card>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-base font-semibold tracking-tight">Managed providers</h2>
+          <div><h2 className="text-base font-semibold tracking-tight">Managed providers</h2><p className="mt-1 text-xs text-zinc-500">Your connected traffic destinations and their current state.</p></div>
         <Button size="sm" onClick={onAdd}>
           Add provider
         </Button>

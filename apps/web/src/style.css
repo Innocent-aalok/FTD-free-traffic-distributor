@@ -10,5 +10,9 @@
 }
 
 body {
+  min-width: 320px;
+  color: #f4f4f5;
   background-color: var(--color-background);
+  background-image: radial-gradient(circle at 50% -10%, rgba(99, 102, 241, .12), transparent 34rem), linear-gradient(180deg, #101014 0%, #09090b 70%);
+  background-attachment: fixed;
 }
